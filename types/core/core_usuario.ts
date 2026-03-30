@@ -16,7 +16,7 @@ export interface Core_Usuario {
   estado: string;
 
   rol_id: number;
-  rol?: Core_Rol;
+  rol?: Core_Rol | null;
 
   azure_oid?: string | null;
   email: string;

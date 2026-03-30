@@ -1,6 +1,6 @@
 import { mapMenuToSidebar } from "@/helpers/menu.adapter";
 import { api } from "@/lib/api";
-import { ApiResponse } from "@/types/response";
+import { DataResponse } from "@/types/response";
 import { useQuery } from "@tanstack/react-query";
 
 export type Children = {
@@ -34,7 +34,7 @@ export const useFullMenu = () => {
     queryFn: async () => {
       const response = await api
         .get("core/iam/menu")
-        .json<ApiResponse<Menu[]>>();
+        .json<DataResponse<Menu[]>>();
 
       // return response.data;
       return mapMenuToSidebar(response.data);

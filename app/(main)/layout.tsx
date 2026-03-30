@@ -6,7 +6,6 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/layout/sidebar/app-sidebar";
-import { Separator } from "radix-ui";
 import {
   Breadcrumb,
   BreadcrumbItem,
