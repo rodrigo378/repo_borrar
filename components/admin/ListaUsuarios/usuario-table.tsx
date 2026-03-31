@@ -16,6 +16,7 @@ import { useMemo, useState } from "react";
 import { Core_Usuario } from "@/types/core";
 import { useUsuarios } from "@/hooks/core/usuario/useUsuarios";
 import { DrawerUsuario } from "./drawerUsuario";
+import DrawerModulosUsuario from "./drawerModulos";
 
 export default function TurnoTable() {
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -28,6 +29,8 @@ export default function TurnoTable() {
   const [globalFilter, setGlobalFilter] = useState("");
 
   const [openDrawer, setOpenDrawer] = useState(false);
+  const [openDrawerModulo, setOpenDrawerModulo] = useState(false);
+
   const [usuarioSeleccionado, setUsuarioSeleccionado] =
     useState<Core_Usuario | null>(null);
 
@@ -77,6 +80,9 @@ export default function TurnoTable() {
         onOpenDrawer: (usuario) => {
           setUsuarioSeleccionado(usuario);
           setOpenDrawer(true);
+        },
+        onOpenDrawerModulo: () => {
+          setOpenDrawerModulo(true);
         },
       }),
     [],
@@ -148,6 +154,11 @@ export default function TurnoTable() {
         setOpenDrawer={setOpenDrawer}
         usuarioSeleccionado={usuarioSeleccionado}
       ></DrawerUsuario>
+
+      <DrawerModulosUsuario
+        openDrawerModulo={openDrawerModulo}
+        setOpenDrawerModulo={setOpenDrawerModulo}
+      ></DrawerModulosUsuario>
     </div>
   );
 }

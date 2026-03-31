@@ -7,10 +7,12 @@ import { EllipsisVertical, Eye } from "lucide-react";
 
 type ColumnsProps = {
   onOpenDrawer: (usuario: Core_Usuario) => void;
+  onOpenDrawerModulo: () => void;
 };
 
 export const getColumns = ({
   onOpenDrawer,
+  onOpenDrawerModulo,
 }: ColumnsProps): ColumnDef<Core_Usuario>[] => [
   {
     id: "nombre",
@@ -79,6 +81,7 @@ export const getColumns = ({
 
           <button
             type="button"
+            onClick={() => onOpenDrawerModulo()}
             className="inline-flex items-center justify-center rounded p-2 transition duration-150 hover:bg-muted"
             title="Acciones"
           >
