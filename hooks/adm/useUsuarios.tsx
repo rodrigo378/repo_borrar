@@ -12,7 +12,7 @@ export const useUsuarios = (options: QueryOptions = {}) => {
     queryKey,
     queryFn: async () => {
       return api
-        .get("core/usuario", { searchParams })
+        .get("adm/usuario", { searchParams })
         .json<PaginatedResponse<Core_Usuario>>();
     },
   });

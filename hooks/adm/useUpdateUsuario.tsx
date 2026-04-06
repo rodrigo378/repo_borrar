@@ -14,7 +14,7 @@ export const useActualizarUsuario = () => {
       data: Partial<Core_Usuario>;
     }) => {
       const response = await api
-        .put(`core/usuario/${id}`, {
+        .put(`adm/usuario/${id}`, {
           json: data,
         })
         .json();

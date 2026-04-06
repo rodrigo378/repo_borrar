@@ -7,7 +7,7 @@ import { EllipsisVertical, Eye } from "lucide-react";
 
 type ColumnsProps = {
   onOpenDrawer: (usuario: Core_Usuario) => void;
-  onOpenDrawerModulo: () => void;
+  onOpenDrawerModulo: (usuario: Core_Usuario) => void;
 };
 
 export const getColumns = ({
@@ -47,7 +47,7 @@ export const getColumns = ({
     enableSorting: true,
   },
   {
-    accessorKey: "rol_id",
+    accessorKey: "rol.nombre",
     header: ({ column, table }) => (
       <SortHeader column={column} title="Rol" table={table} />
     ),
@@ -81,7 +81,7 @@ export const getColumns = ({
 
           <button
             type="button"
-            onClick={() => onOpenDrawerModulo()}
+            onClick={() => onOpenDrawerModulo(usuario)}
             className="inline-flex items-center justify-center rounded p-2 transition duration-150 hover:bg-muted"
             title="Acciones"
           >

@@ -14,7 +14,7 @@ import { DataTablePagination } from "@/components/datatable/data-table-paginatio
 import { DataTable } from "@/components/datatable/data-table";
 import { useMemo, useState } from "react";
 import { Core_Usuario } from "@/types/core";
-import { useUsuarios } from "@/hooks/core/usuario/useUsuarios";
+import { useUsuarios } from "@/hooks/adm/useUsuarios";
 import { DrawerUsuario } from "./drawerUsuario";
 import DrawerModulosUsuario from "./drawerModulos";
 
@@ -60,6 +60,7 @@ export default function TurnoTable() {
   const order = sorting.map((s) => (s.desc ? "desc" : "asc"));
 
   const { data: turnoResponse, isLoading } = useUsuarios({
+    include: ["rol"],
     page: pagination.pageIndex + 1,
     limit: pagination.pageSize,
     filtros,
@@ -81,7 +82,8 @@ export default function TurnoTable() {
           setUsuarioSeleccionado(usuario);
           setOpenDrawer(true);
         },
-        onOpenDrawerModulo: () => {
+        onOpenDrawerModulo: (usuario) => {
+          setUsuarioSeleccionado(usuario);
           setOpenDrawerModulo(true);
         },
       }),
@@ -155,10 +157,13 @@ export default function TurnoTable() {
         usuarioSeleccionado={usuarioSeleccionado}
       ></DrawerUsuario>
 
-      <DrawerModulosUsuario
-        openDrawerModulo={openDrawerModulo}
-        setOpenDrawerModulo={setOpenDrawerModulo}
-      ></DrawerModulosUsuario>
+      {usuarioSeleccionado && (
+        <DrawerModulosUsuario
+          openDrawerModulo={openDrawerModulo}
+          setOpenDrawerModulo={setOpenDrawerModulo}
+          usuarioSeleccionado={usuarioSeleccionado}
+        ></DrawerModulosUsuario>
+      )}
     </div>
   );
 }

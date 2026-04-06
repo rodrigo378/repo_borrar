@@ -14,7 +14,7 @@ import { Core_Usuario } from "@/types/core";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useRoles } from "@/hooks/core/rol/useRoles";
-import { useActualizarUsuario } from "@/hooks/core/usuario/useUpdateUsuario";
+import { useActualizarUsuario } from "@/hooks/adm/useUpdateUsuario";
 
 interface Props {
   openDrawer: boolean;
